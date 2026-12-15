@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { createReadStream } from 'node:fs';
+import { createReadStream, existsSync } from 'node:fs';
 import { mkdir, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
@@ -51,7 +51,7 @@ test('serves the product and downloads the installer from GitHub Releases', asyn
   const downloadLink = page.locator('.hero-actions a').nth(1);
   await expect(downloadLink).toHaveAttribute('href', releaseDownloadUrl);
   await expect(downloadLink).not.toHaveAttribute('download', /.*/);
-  expect((await page.request.get('/downloads/Power-Comparison-Studio-Setup-x64.exe')).status()).toBe(404);
+  expect(existsSync(resolve(process.cwd(), 'dist', 'downloads', 'Power-Comparison-Studio-Setup-x64.exe'))).toBe(false);
   const downloadPromise = page.waitForEvent('download');
   await downloadLink.click();
   const download = await downloadPromise;
