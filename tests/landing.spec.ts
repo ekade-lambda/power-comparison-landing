@@ -36,6 +36,8 @@ test('serves the product and downloads the installer from GitHub Releases', asyn
   await expect(page).toHaveTitle('Power Comparison Studio');
   await expect(page.locator('h1')).toContainText(translations.es.heroTitle);
   await expect(page.locator('.brand img').first()).toHaveAttribute('src', '/favicon.svg');
+  await expect(page.locator('.product-shot-image')).toHaveAttribute('src', '/power-comparison-studio-real-app.png');
+  await expect(page.locator('.product-shot-image')).toHaveAttribute('alt', translations.es.chartAlt);
   expect(await page.locator('img').evaluateAll((images) => images.every((image) => image.complete && image.naturalWidth > 0))).toBe(true);
   await expect(page.locator('#current-year')).toHaveText(String(new Date().getFullYear()));
 
@@ -157,7 +159,7 @@ test('captures the requested desktop, mobile, language, theme, feature, and foot
   await page.locator('#theme-toggle').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.locator('h1')).toHaveCSS('color', 'rgb(238, 241, 247)');
-  await expect(page.locator('.chart-heading strong')).toHaveCSS('color', 'rgb(238, 241, 247)');
+  await expect(page.locator('.product-shot-image')).toBeVisible();
   await page.screenshot({ path: resolve(screenshots, 'hero-dark.png') });
   await page.locator('#theme-toggle').click();
 

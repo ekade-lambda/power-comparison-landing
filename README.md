@@ -50,7 +50,8 @@ El comando genera el build de producción, lo sirve con Vite Preview y ejecuta P
 │   ├── favicon.svg
 │   ├── favicon-16x16.png
 │   ├── favicon-32x32.png
-│   └── apple-touch-icon.png
+│   ├── apple-touch-icon.png
+│   └── power-comparison-studio-real-app.png
 ├── src/
 │   ├── main.ts
 │   ├── styles.css
@@ -81,6 +82,10 @@ La versión web y la de escritorio almacenan sus proyectos por separado. La land
 ## Logo
 
 `public/favicon.svg` es una copia del favicon/logo original de `C:\Users\ekade\Desktop\EKADE\PROYECTOS\PAGINAS-WEB\NEW-AGE\suite-lambda\power-levels\public\favicon.svg`. Las versiones PNG de `public/` (favicon de 16 y 32 píxeles y toque de 180 píxeles) también proceden de la carpeta `public` de la aplicación original. El SVG se utiliza en la cabecera/footer y como favicon vectorial; PNG y SVG se usan en metadatos e iconos para compatibilidad.
+
+## Captura del producto
+
+`public/power-comparison-studio-real-app.png` es una captura real de la aplicación web pública, tomada con cinco personajes inventados: Aria Sol (46), Kael Riven (49), Nima Vey (52), Taro Flint (55) y Sora Vale (58). Sus retratos ilustrados se crearon para esta demostración y se importaron como imágenes locales en la aplicación; los niveles próximos hacen que las barras se comparen claramente. La captura se sirve como recurso estático del hero; no es una composición HTML/CSS ni una captura de la landing.
 
 ## Instalador de Windows y GitHub Releases
 

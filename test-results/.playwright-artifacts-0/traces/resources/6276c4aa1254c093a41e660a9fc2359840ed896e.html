@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#eef1f6" />
+    <meta name="description" content="Organiza personajes ficticios y compara sus niveles de poder con gráficas interactivas y presentaciones animadas." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Power Comparison Studio" />
+    <meta property="og:description" content="Organiza personajes ficticios y compara sus niveles de poder con gráficas interactivas y presentaciones animadas." />
+    <meta property="og:image" content="/apple-touch-icon.png" />
+    <meta property="og:image:alt" content="Power Comparison Studio logo" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Power Comparison Studio" />
+    <meta name="twitter:description" content="Organiza personajes ficticios y compara sus niveles de poder con gráficas interactivas y presentaciones animadas." />
+    <meta name="twitter:image" content="/apple-touch-icon.png" />
+    <title>Power Comparison Studio</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" sizes="32x32" href="/favicon-32x32.png" type="image/png" />
+    <link rel="icon" sizes="16x16" href="/favicon-16x16.png" type="image/png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <script>
+      (() => {
+        const supported = ['es', 'en', 'zh-CN', 'hi', 'ar', 'bn', 'pt', 'ru', 'ja', 'fr', 'de', 'id', 'ur', 'pa', 'ko', 'tr', 'vi', 'it', 'fa'];
+        const rtl = ['ar', 'ur', 'fa'];
+        try {
+          const storedTheme = localStorage.getItem('pcs-landing-theme');
+          const theme = storedTheme === 'light' || storedTheme === 'dark'
+            ? storedTheme
+            : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+          const storedLanguage = localStorage.getItem('pcs-landing-language');
+          const browserLanguages = navigator.languages?.length ? navigator.languages : [navigator.language];
+          const languageFromBrowser = browserLanguages.map((value) => {
+            const normalized = value.toLowerCase();
+            if (normalized.startsWith('zh')) return 'zh-CN';
+            return supported.find((code) => code.toLowerCase() === normalized || code.toLowerCase() === normalized.split('-')[0]);
+          }).find(Boolean);
+          const language = supported.includes(storedLanguage) ? storedLanguage : (languageFromBrowser || 'es');
+          document.documentElement.lang = language;
+          document.documentElement.dir = rtl.includes(language) ? 'rtl' : 'ltr';
+        } catch {
+          document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-B58qnGIL.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Bbm3bchK.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skipLink">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Power Comparison Studio">
+          <img src="/favicon.svg" width="36" height="36" alt="" />
+          <span dir="ltr">Power Comparison Studio</span>
+        </a>
+        <div class="header-controls">
+          <div class="language-picker">
+            <button class="control-button language-trigger" id="language-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="language-menu" data-i18n-attr="aria-label:languageLabel">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+              <span id="current-language">Español</span>
+              <svg class="chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+            </button>
+            <div class="language-menu" id="language-menu" hidden aria-label="Idiomas" data-i18n-attr="aria-label:languageLabel"></div>
+          </div>
+          <button class="control-button theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar a modo oscuro">
+            <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.2 15.1A8.8 8.8 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"/></svg>
+            <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero-section" id="top" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="heroEyebrow">Una herramienta para tus universos</span></p>
+            <h1 id="hero-title" data-i18n="heroTitle">Compara el poder.<br />Visualiza cada diferencia.</h1>
+            <p class="hero-description" data-i18n="heroDescription">Organiza personajes ficticios, construye escalas de poder y explora sus diferencias con gráficas interactivas y presentaciones animadas.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://power-comparison.ekadelambda.workers.dev" target="_blank" rel="noopener noreferrer" data-i18n="tryFree" data-i18n-attr="aria-label:tryFree">
+                <span>Probar gratis</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+              </a>
+              <a class="button button-secondary" href="https://github.com/ekade-lambda/power-comparison-landing/releases/latest/download/Power-Comparison-Studio-Setup-x64.exe" data-i18n="download" data-i18n-attr="aria-label:download">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
+                <span>Descargar para Windows</span>
+              </a>
+            </div>
+            <p class="download-details" data-i18n="downloadDetails">Windows · versión 1.0.0 · 123,1 MB</p>
+            <div class="hero-footnote">
+              <span class="footnote-mark" aria-hidden="true">✓</span>
+              <span data-i18n="heroFootnote">Sin cuenta. Tus proyectos se guardan en tu dispositivo.</span>
+            </div>
+          </div>
+
+          <div class="hero-art">
+            <div class="art-label"><span class="art-label-dot"></span><span data-i18n="previewLabel">Captura real de la aplicación</span></div>
+            <figure class="product-shot">
+              <img class="product-shot-image" src="/power-comparison-studio-real-app.png" width="1440" height="1000" alt="Captura de pantalla de Power Comparison Studio con una gráfica de barras de personajes ficticios de ejemplo." data-i18n-attr="alt:chartAlt" fetchpriority="high" decoding="async" />
+              <figcaption class="product-shot-caption" data-i18n="chartCaption">Captura auténtica de Power Comparison Studio con personajes de demostración.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="features-section section-space" id="features" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow"><span data-i18n="featuresEyebrow">Hecho para construir escalas</span></p>
+            <h2 id="features-title" data-i18n="featuresTitle">Todo tu sistema de poder,<br class="desktop-break" /> en un espacio propio.</h2>
+            <p data-i18n="featuresIntro">De los proyectos y personajes a una gráfica clara: las herramientas para organizar y compartir tu escala están en un mismo lugar.</p>
+          </div>
+          <div class="features-grid">
+            <article class="feature-item">
+              <span class="feature-icon icon-projects" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M8 4.5V3m8 1.5V3M3.5 9h17M8 13h3m-3 3h7"/></svg></span>
+              <h3 data-i18n="projectsTitle">Proyectos independientes</h3><p data-i18n="projectsText">Separa universos o sistemas: cada proyecto conserva sus propios personajes, niveles y ajustes.</p>
+            </article>
+            <article class="feature-item">
+              <span class="feature-icon icon-characters" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0M17 8h5m-2.5-2.5v5M17 15h4m-4 3h4"/></svg></span>
+              <h3 data-i18n="charactersTitle">Personajes a tu manera</h3><p data-i18n="charactersText">Añade nombres e imágenes locales, asigna niveles numéricos y distingue cada barra con su propio color.</p>
+            </article>
+            <article class="feature-item">
+              <span class="feature-icon icon-charts" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V12m5 7.5V8m5 11.5V4m5 15.5v-10M2.5 20.5h19"/></svg></span>
+              <h3 data-i18n="chartsTitle">Gráficas proporcionales</h3><p data-i18n="chartsText">Compara alturas según el poder y navega por la gráfica con zoom vertical y desplazamiento.</p>
+            </article>
+            <article class="feature-item">
+              <span class="feature-icon icon-presentation" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4.5h16v12H4zM8 20l4-3.5 4 3.5M8 12l2.5-3 2 2 3.5-4"/></svg></span>
+              <h3 data-i18n="presentationTitle">Presentaciones animadas</h3><p data-i18n="presentationText">Revela personajes de menor a mayor poder con barras animadas, escala adaptable y cámara que los sigue.</p>
+            </article>
+            <article class="feature-item">
+              <span class="feature-icon icon-customize" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/></svg></span>
+              <h3 data-i18n="customizeTitle">Un aspecto a tu gusto</h3><p data-i18n="customizeText">Elige tema claro u oscuro, entre 19 idiomas y 76 fondos para personalizar las presentaciones.</p>
+            </article>
+            <article class="feature-item">
+              <span class="feature-icon icon-local" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5.5c0 4.6-3.1 7.8-8 9.5-4.9-1.7-8-4.9-8-9.5V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></svg></span>
+              <h3 data-i18n="localTitle">Tus datos, en tus manos</h3><p data-i18n="localText">Los proyectos se guardan localmente. Importa o exporta archivos JSON, con imágenes incluidas, para transferirlos.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-section section-space" id="how-it-works" aria-labelledby="how-title">
+        <div class="container how-layout">
+          <div class="how-intro"><p class="eyebrow"><span data-i18n="howEyebrow">Sencillo desde el primer proyecto</span></p><h2 id="how-title" data-i18n="howTitle">De tu idea a la gráfica en tres pasos.</h2></div>
+          <ol class="steps-list">
+            <li class="step-item"><span class="step-number" aria-hidden="true">01</span><div><h3 data-i18n="stepCreateTitle">Crea un sistema</h3><p data-i18n="stepCreateText">Abre un proyecto independiente para el universo que quieras comparar.</p></div></li>
+            <li class="step-item"><span class="step-number" aria-hidden="true">02</span><div><h3 data-i18n="stepAddTitle">Añade personajes</h3><p data-i18n="stepAddText">Introduce nombres, imágenes, valores de poder y colores.</p></div></li>
+            <li class="step-item"><span class="step-number" aria-hidden="true">03</span><div><h3 data-i18n="stepCompareTitle">Compara y presenta</h3><p data-i18n="stepCompareText">Explora la gráfica interactiva o muestra los personajes progresivamente.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="cta-section" aria-labelledby="cta-title">
+        <div class="container cta-panel">
+          <div class="cta-copy"><p class="eyebrow"><span data-i18n="ctaEyebrow">Tu escala empieza aquí</span></p><h2 id="cta-title" data-i18n="ctaTitle">Dale forma a tu universo.</h2><p data-i18n="ctaText">Organiza tus personajes y descubre cómo se comparan.</p></div>
+          <div class="cta-actions">
+            <a class="button button-primary" href="https://power-comparison.ekadelambda.workers.dev" target="_blank" rel="noopener noreferrer" data-i18n="tryFree" data-i18n-attr="aria-label:tryFree"><span>Probar gratis</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <a class="button button-secondary" href="https://github.com/ekade-lambda/power-comparison-landing/releases/latest/download/Power-Comparison-Studio-Setup-x64.exe" data-i18n="download" data-i18n-attr="aria-label:download"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg><span>Descargar para Windows</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div class="footer-brand-block"><a class="brand footer-brand" href="#top" aria-label="Power Comparison Studio"><img src="/favicon.svg" width="30" height="30" alt="" /><span dir="ltr">Power Comparison Studio</span></a><p data-i18n="footerDescription">Una herramienta local para organizar y visualizar niveles de poder de personajes ficticios.</p></div>
+        <div class="footer-links"><a href="https://power-comparison.ekadelambda.workers.dev" target="_blank" rel="noopener noreferrer" data-i18n="footerWeb">Abrir aplicación web</a><a href="https://github.com/ekade-lambda/power-comparison-landing/releases/latest/download/Power-Comparison-Studio-Setup-x64.exe" data-i18n="footerDownload">Descargar para Windows</a></div>
+      </div>
+      <div class="container footer-bottom"><p data-i18n="footerStorage">Sin cuenta ni sincronización en la nube. La web y el escritorio guardan los proyectos por separado.</p><p><span data-i18n="footerCredit">Creado por ekade lambda</span><span class="footer-separator" aria-hidden="true">·</span><span>© <span id="current-year"></span></span></p></div>
+    </footer>
+  </body>
+</html>
