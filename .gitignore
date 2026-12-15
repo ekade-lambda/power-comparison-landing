@@ -1,0 +1,3 @@
+# Distribute Windows installers as GitHub Release assets, never as repository files.
+/public/downloads/*.exe
+/dist/downloads/*.exe
